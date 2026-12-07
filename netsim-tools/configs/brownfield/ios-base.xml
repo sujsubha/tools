@@ -1,0 +1,26 @@
+<!-- NSO-model XML (same shape as "show running-config devices device X | display xml").
+     Works with target=nso and target=device (the device subtree is extracted and sent
+     to the netsim as a NETCONF edit-config). -->
+<config xmlns="http://tail-f.com/ns/config/1.0">
+  <devices xmlns="http://tail-f.com/ns/ncs">
+    <device>
+      <name>{{DEVICE}}</name>
+      <config>
+        <interface xmlns="urn:ios">
+          <Loopback>
+            <name>0</name>
+            <description>{{DEVICE}} router-id</description>
+            <ip>
+              <address>
+                <primary>
+                  <address>10.255.0.{{INDEX}}</address>
+                  <mask>255.255.255.255</mask>
+                </primary>
+              </address>
+            </ip>
+          </Loopback>
+        </interface>
+      </config>
+    </device>
+  </devices>
+</config>

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+in=$(cat); { echo "--- ncs_cli $*"; echo "$in"; } >> "$MOCK_STATE/ncs_cli.log"
+case "$in" in
+  *fetch-host-keys*) echo "result updated" ;;
+  *"connect"*) echo "result true"; echo "info (admin) Connected" ;;
+  *sync-from*) echo "result true" ;;
+  *check-sync*) [[ -n "$MOCK_OUT_OF_SYNC" ]] && echo "result out-of-sync" || echo "result in-sync" ;;
+  *compare-config*) : ;;
+  *"commit dry-run"*) echo "native {"; echo "    device { name x data interface Loopback0 }"; echo "}"; [[ -n "$MOCK_COMMIT_FAIL" ]] && echo "Aborted: bad config" ;;
+  *"display json"*) echo '{"data":{"tailf-ncs:devices":{"device":[{"name":"x","config":{}}]}}}' ;;
+  *"show running-config"*) printf 'devices device x\n config\n  interface Loopback0\n   ip address 1.1.1.1 255.255.255.255\n  !\n !\n!\n' ;;
+esac

@@ -1,0 +1,9 @@
+! Brownfield seed for cisco-iosxr-cli netsims (C-style).
+interface Loopback0
+ description {{DEVICE}} router-id
+ ipv4 address 10.254.0.{{INDEX}} 255.255.255.255
+ exit
+interface GigabitEthernet0/0/0/0
+ description core-link
+ ipv4 address 172.16.{{INDEX}}.1 255.255.255.252
+ exit

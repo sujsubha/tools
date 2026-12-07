@@ -1,0 +1,3 @@
+# J-style seed for juniper netsims (format cli-j, target=device only)
+set system host-name {{DEVICE}}
+set interfaces lo0 unit 0 family inet address 10.253.0.{{INDEX}}/32

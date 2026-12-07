@@ -1,0 +1,8 @@
+device_name,ned_package,scenario,config_file,config_format,load_target,device_groups,authgroup,notes
+pe0,cisco-ios-cli-3.8,greenfield,,auto,device,PE;ALL,default,empty device - onboard + sync only
+pe1,cisco-ios-cli-3.8,greenfield,../configs/greenfield/ios-day0.cli,cli,nso,PE;ALL,default,day-0 pushed via NSO
+pe2,cisco-ios-cli-3.8,brownfield,../configs/brownfield/ios-base.cli,cli,device,PE;ALL,default,seeded on device then sync-from
+pe3,cisco-ios-cli-3.8,brownfield,../configs/brownfield/ios-base.xml,xml,device,PE;ALL,default,NETCONF edit-config on device
+pe4,cisco-ios-cli-3.8,brownfield,../configs/brownfield/ios-base.json,json,nso,PE;ALL,default,NSO-model JSON loaded via NSO
+p0,cisco-iosxr-cli-3.5,brownfield,../configs/brownfield/iosxr-base.cli,cli,device,CORE;ALL,default,core router
+ce0,juniper-junos-nc-3.0,brownfield,../configs/device-native/junos-netconf.xml,xml,device,CE;ALL,default,device-native NETCONF

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+echo "netconf-console $*" >> "$MOCK_STATE/calls.log"
+for a; do [[ $a == --rpc=* ]] && cat "${a#--rpc=}" >> "$MOCK_STATE/netconf.log"; done
+echo '<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><ok/></rpc-reply>'

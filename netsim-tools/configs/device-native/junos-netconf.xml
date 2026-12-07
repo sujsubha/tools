@@ -1,0 +1,23 @@
+<!-- Device-native NETCONF payload for juniper-junos-nc netsims.
+     target=device -> sent as edit-config to the netsim.
+     target=nso    -> children are re-wrapped under devices/device/config. -->
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <configuration xmlns="http://xml.juniper.net/xnm/1.1/xnm">
+    <system>
+      <host-name>{{DEVICE}}</host-name>
+    </system>
+    <interfaces>
+      <interface>
+        <name>lo0</name>
+        <unit>
+          <name>0</name>
+          <family>
+            <inet>
+              <address><name>10.253.0.{{INDEX}}/32</name></address>
+            </inet>
+          </family>
+        </unit>
+      </interface>
+    </interfaces>
+  </configuration>
+</config>

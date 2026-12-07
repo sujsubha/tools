@@ -1,0 +1,13 @@
+! Brownfield seed for cisco-ios-cli netsims (C-style).
+! Placeholders: {{DEVICE}} {{INDEX}} {{PREFIX}} {{NED}}
+! target=device -> applied in the netsim CLI (ncs-netsim cli-c)
+! target=nso    -> applied under "devices device {{DEVICE}} config" in NSO
+interface Loopback0
+ description {{DEVICE}} router-id
+ ip address 10.255.0.{{INDEX}} 255.255.255.255
+ exit
+interface GigabitEthernet0/1
+ description uplink-to-core
+ ip address 192.168.{{INDEX}}.1 255.255.255.0
+ exit
+ntp server 10.0.0.10

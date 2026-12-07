@@ -1,0 +1,24 @@
+{
+  "tailf-ncs:devices": {
+    "device": [
+      {
+        "name": "{{DEVICE}}",
+        "config": {
+          "tailf-ned-cisco-ios:interface": {
+            "Loopback": [
+              {
+                "name": "0",
+                "description": "{{DEVICE}} router-id",
+                "ip": {
+                  "address": {
+                    "primary": { "address": "10.255.0.{{INDEX}}", "mask": "255.255.255.255" }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
