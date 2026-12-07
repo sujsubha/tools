@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+echo "ncs_load $*" >> "$MOCK_STATE/calls.log"; for a; do [[ -f $a ]] && cat "$a" >> "$MOCK_STATE/ncs_load.log"; done

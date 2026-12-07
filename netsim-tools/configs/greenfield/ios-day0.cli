@@ -1,0 +1,7 @@
+! Greenfield day-0 config, always pushed THROUGH NSO after onboarding.
+ip domain name lab.local
+ntp server 10.0.0.10
+interface Loopback0
+ description {{DEVICE}} day0
+ ip address 10.250.0.{{INDEX}} 255.255.255.255
+ exit

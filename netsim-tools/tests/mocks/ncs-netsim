@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Mock ncs-netsim for offline tests. State: $MOCK_STATE/netsim.db  (name pkg idx)
+set -e
+db="$MOCK_STATE/netsim.db"; touch "$db"; echo "ncs-netsim $*" >> "$MOCK_STATE/calls.log"
+dir=./netsim; [[ $1 == --dir ]] && { dir=$2; shift 2; }
+cmd=$1; shift || true
+add() { local n; n=$(wc -l < "$db"); echo "$1 $(basename "$2") $n" >> "$db"; }
+case $cmd in
+  create-network|add-to-network) mkdir -p "$dir"; for ((i=0;i<$2;i++)); do add "$3$i" "$1"; done ;;
+  create-device|add-device) mkdir -p "$dir"; add "$2" "$1" ;;
+  list) while read -r n p i; do echo "name=$n netconf=$((12022+i)) snmp=$((11022+i)) ipc=$((5010+i)) cli=$((10022+i)) dir=$dir/$n"; done < "$db" ;;
+  start|stop) echo "DEVICE ${1:-all} OK" ;;
+  is-alive) grep -q "^$1 " "$db" && echo "DEVICE $1 OK" || echo "DEVICE $1 FAIL" ;;
+  ncs-xml-init) cat <<X
+<config xmlns="http://tail-f.com/ns/config/1.0">
+  <devices xmlns="http://tail-f.com/ns/ncs">
+    <device>
+      <name>$1</name>
+      <address>127.0.0.1</address>
+      <port>10022</port>
+      <authgroup>default</authgroup>
+      <device-type><cli><ned-id xmlns:x="http://tail-f.com/ns/ned-id/cisco-ios-cli-3.8">x:cisco-ios-cli-3.8</ned-id></cli></device-type>
+      <state><admin-state>unlocked</admin-state></state>
+    </device>
+  </devices>
+</config>
+X
+  ;;
+  cli-c|cli) { echo "--- $cmd $1"; cat; } >> "$MOCK_STATE/device-cli.log" ;;
+  delete-network) rm -rf "$dir"; : > "$db" ;;
+  *) echo "mock: unsupported $cmd" >&2; exit 1 ;;
+esac
